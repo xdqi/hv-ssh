@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenSSH over Hyper-V VSOCK (per connection)
+Documentation=man:sshd(8) man:sshd_config(5)
+After=nss-user-lookup.target auditd.service
+
+[Service]
+ExecStartPre=/usr/sbin/sshd -t -o AuthenticationMethods=publickey -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no
+ExecStart=/usr/sbin/sshd -i -o AuthenticationMethods=publickey -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no
+# In inetd mode OpenSSH can return 255 after an orderly SSH disconnect.
+# Unlike Debian's -sshd invocation, leave signals and other errors visible.
+SuccessExitStatus=255
+StandardInput=socket
+RuntimeDirectory=sshd
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0755

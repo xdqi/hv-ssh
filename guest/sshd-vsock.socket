@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenSSH over Hyper-V VSOCK
+Documentation=man:sshd(8) man:vsock(7)
+
+[Socket]
+ListenStream=vsock::22
+Accept=yes
+MaxConnections=32
+PollLimitIntervalSec=30s
+PollLimitBurst=50
+
+[Install]
+WantedBy=sockets.target
